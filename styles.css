@@ -65,14 +65,36 @@ h2 {font-size:clamp(1.8rem,3.3vw,3.1rem);margin:0 0 1.6rem}
   border:1px solid var(--hair);
   background:#fffdf9;
   color:var(--ink);
-  transition:background .18s,border-color .18s;
 }
 .practice-card h3 {margin:0 0 .75rem;font:500 clamp(1.45rem,2.15vw,2.1rem)/1.2 var(--serif);letter-spacing:-.03em}
-.practice-card p {margin:0;font-size:1rem;line-height:1.65;color:var(--muted)}
-.practice-card:first-child {background:var(--navy);color:var(--paper);border-color:var(--navy)}
-.practice-card:first-child p {color:#dae2df}
-.practice-card:is(:hover,:focus-visible) {border-color:var(--gold)}
-.practice-card:is(:hover,:focus-visible) h3 {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.practice-card h3::after {
+  content:"";
+  display:block;
+  width:2.25rem;
+  height:2px;
+  margin-top:.85rem;
+  background:#b59a68;
+  transform:scaleX(var(--rule-scale,1));
+  transform-origin:left;
+}
+.practice-card p {margin:0;font-size:1rem;line-height:1.65;opacity:.86}
+.practice-card:is(:focus-visible,:active) {
+  background:var(--navy);
+  color:var(--paper);
+  border-color:var(--navy);
+  --rule-scale:1.8;
+}
+@media (hover:hover) {
+  .practice-card:hover {
+    background:var(--navy);
+    color:var(--paper);
+    border-color:var(--navy);
+    --rule-scale:1.8;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .practice-card h3::after {transition:transform .2s ease-out}
+}
 .about-quote {background:#f1ece2;border-top:1px solid var(--hair)}
 .quote-grid {display:grid;grid-template-columns:1fr 2fr;gap:3rem;padding-block:clamp(3rem,6vw,6rem)}
 .quote-grid h2 {margin-bottom:1rem}
