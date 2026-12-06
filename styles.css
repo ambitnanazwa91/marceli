@@ -16,10 +16,29 @@ header {position:relative;z-index:4;background:var(--navy);color:var(--paper)}
 .brand img {width:2.55rem;height:2.55rem;filter:brightness(1.38)}
 .brand span {display:block;font:500 1.32rem/1.15 var(--serif)}
 .brand small {display:block;font:500 .72rem/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:.32rem;color:var(--light-gold)}
-.bar nav {display:flex;align-items:center;gap:clamp(.85rem,1.7vw,1.9rem)}
-.bar nav a {font-size:.91rem;padding:.45rem 0;color:#e3e7e5;white-space:nowrap;border-bottom:1px solid transparent}
-.bar nav a[aria-current],.bar nav a:hover {color:#ebd1a1;border-bottom-color:var(--light-gold)}
-.bar nav a:last-child {padding:.45rem 1rem;border:1px solid #bba273;border-radius:2px}
+.bar nav {display:flex;align-items:center;gap:clamp(.15rem,.75vw,.9rem)}
+.bar nav a {
+  display:block;
+  padding:.45rem .5rem;
+  border:1px solid transparent;
+  border-radius:2px;
+  color:#e3e7e5;
+  font-size:.91rem;
+  white-space:nowrap;
+}
+.bar nav a:last-child {padding-inline:1rem;border-color:#bba273}
+.bar nav a[aria-current="page"] {
+  color:#ebd1a1;
+  text-decoration:underline;
+  text-decoration-color:var(--light-gold);
+  text-decoration-thickness:2px;
+  text-underline-offset:.35em;
+}
+@media (hover:hover) {
+  .bar nav a:not([aria-current="page"]):hover {background:#29434d;color:#fff}
+}
+.bar nav a:not([aria-current="page"]):active {background:#344f58;color:#fff}
+.bar nav a:focus-visible {outline:2px solid #f4d8a4;outline-offset:2px}
 .toggle {display:none;color:var(--paper);background:none;border:0;padding:.65rem}
 .hero,.page-title {background:var(--navy);color:var(--paper)}
 .hero {overflow:hidden;background:radial-gradient(ellipse at 68% 100%,#1b3840 0%,transparent 55%),var(--navy)}
@@ -141,8 +160,7 @@ footer {background:var(--deep);color:var(--paper)}
   .burger {width:1.25rem;height:.55rem;border-block:1px solid currentColor}
   .interactive:not(.open) nav {display:none}
   .interactive.open nav {display:grid;gap:0;padding:.6rem 0}
-  .bar nav a,.bar nav a:last-child {padding:.67rem 0;border:0;border-bottom:1px solid #ffffff28;border-radius:0}
-  .bar nav a[aria-current] {text-decoration:underline;text-underline-offset:.3rem}
+  .bar nav a,.bar nav a:last-child {padding:.67rem .6rem;border:0;border-bottom:1px solid #ffffff28;border-radius:0}
 }
 @media (max-width:47rem) {
   .wrap {width:calc(100% - 2.5rem)}
